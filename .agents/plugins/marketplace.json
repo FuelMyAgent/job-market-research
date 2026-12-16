@@ -1,0 +1,20 @@
+{
+  "name": "fuelmyagent-jobs",
+  "interface": {
+    "displayName": "FuelMyAgent"
+  },
+  "plugins": [
+    {
+      "name": "job-market-research",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}

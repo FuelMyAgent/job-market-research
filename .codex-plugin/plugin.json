@@ -1,0 +1,58 @@
+{
+  "name": "job-market-research",
+  "version": "1.0.0",
+  "description": "Research jobs and hiring markets from your AI agent: open jobs by role, place and remote on 13 job boards (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads); what a named company is hiring for on its Greenhouse or Ashby careers board, with Glassdoor and Blind employer ratings; published pay ranges and hiring demand (top employers, skills asked for, remote share) for a role and region; saved job digests that show only new postings; and edX courses for the skills a role asks for. Job and company data only, never profiles of individuals. Pay per result on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/job-market-research#readme",
+  "repository": "https://github.com/FuelMyAgent/job-market-research",
+  "license": "MIT",
+  "keywords": [
+    "job search",
+    "job board",
+    "remote jobs",
+    "tech jobs",
+    "hiring",
+    "who is hiring",
+    "salary benchmark",
+    "salary data",
+    "pay transparency",
+    "job alerts",
+    "labor market",
+    "greenhouse",
+    "ashby",
+    "glassdoor",
+    "dice",
+    "stepstone",
+    "naukri",
+    "no fluff jobs",
+    "djinni",
+    "apify"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Job Market Research",
+    "shortDescription": "Job search, company hiring and salary data",
+    "longDescription": "Research jobs and hiring markets from your AI agent: open jobs by role, place and remote on 13 job boards (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads); what a named company is hiring for on its Greenhouse or Ashby careers board, with Glassdoor and Blind employer ratings; published pay ranges and hiring demand (top employers, skills asked for, remote share) for a role and region; saved job digests that show only new postings; and edX courses for the skills a role asks for. Job and company data only, never profiles of individuals. Pay per result on your Apify account. Includes 6 skills (company-hiring-check, job-alert-digest, job-market-cost-estimate, job-search, salary-research, skills-to-learn) and Apify's hosted MCP server limited to FuelMyAgent's Actors. Every skill shows the cost and waits for your yes before the first paid run. After installing, run `codex mcp login job-market-data` to sign in to Apify in the browser.",
+    "developerName": "FuelMyAgent",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Find 25 remote senior Python jobs open to Europe, with pay where published.",
+      "What is GitLab hiring for right now, by department and location?",
+      "What do data engineers earn in Berlin, and which skills do the postings ask for?"
+    ],
+    "websiteURL": "https://github.com/FuelMyAgent/job-market-research#readme",
+    "privacyPolicyURL": "https://github.com/FuelMyAgent/job-market-research#data-and-privacy",
+    "termsOfServiceURL": "https://github.com/FuelMyAgent/job-market-research/blob/main/LICENSE",
+    "brandColor": "#5B2C8F",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Job Alert Digest"
+  short_description: "Saved job searches that show only new postings"
+  brand_color: "#5B2C8F"
+  default_prompt: "Use $job-alert-digest to save a weekly search for remote product designer jobs open to Europe."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "job-market-data"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/dice-jobs-scraper,muhammadafzal/glassdoor-jobs-scraper,muhammadafzal/stepstone-jobs-scraper,muhammadafzal/infojobs-spain-jobs,muhammadafzal/werk-nl-job-scraper,muhammadafzal/nofluffjobs-scraper,muhammadafzal/justjoin-it-scraper,muhammadafzal/djinni-co-jobs-scraper,muhammadafzal/naukri-jobs-scraper,muhammadafzal/wuzzuf-jobs-scraper,muhammadafzal/we-work-remotely-jobs-scraper,muhammadafzal/jobspresso-remote-jobs-scraper,muhammadafzal/working-nomads-scraper,muhammadafzal/greenhouse-jobs-scraper,muhammadafzal/ashby-jobs-api,muhammadafzal/blind-by-guidepoint-scraper,muhammadafzal/edx-course-scraper"

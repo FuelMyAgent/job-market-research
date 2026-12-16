@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "job-market-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/dice-jobs-scraper,muhammadafzal/glassdoor-jobs-scraper,muhammadafzal/stepstone-jobs-scraper,muhammadafzal/infojobs-spain-jobs,muhammadafzal/werk-nl-job-scraper,muhammadafzal/nofluffjobs-scraper,muhammadafzal/justjoin-it-scraper,muhammadafzal/djinni-co-jobs-scraper,muhammadafzal/naukri-jobs-scraper,muhammadafzal/wuzzuf-jobs-scraper,muhammadafzal/we-work-remotely-jobs-scraper,muhammadafzal/jobspresso-remote-jobs-scraper,muhammadafzal/working-nomads-scraper,muhammadafzal/greenhouse-jobs-scraper,muhammadafzal/ashby-jobs-api,muhammadafzal/blind-by-guidepoint-scraper,muhammadafzal/edx-course-scraper"
+    }
+  }
+}

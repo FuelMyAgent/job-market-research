@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Salary Research"
+  short_description: "Published pay ranges and hiring demand for a role"
+  brand_color: "#5B2C8F"
+  default_prompt: "Use $salary-research to benchmark pay for senior Python developers in Warsaw on B2B and employment contracts."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "job-market-data"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/dice-jobs-scraper,muhammadafzal/glassdoor-jobs-scraper,muhammadafzal/stepstone-jobs-scraper,muhammadafzal/infojobs-spain-jobs,muhammadafzal/werk-nl-job-scraper,muhammadafzal/nofluffjobs-scraper,muhammadafzal/justjoin-it-scraper,muhammadafzal/djinni-co-jobs-scraper,muhammadafzal/naukri-jobs-scraper,muhammadafzal/wuzzuf-jobs-scraper,muhammadafzal/we-work-remotely-jobs-scraper,muhammadafzal/jobspresso-remote-jobs-scraper,muhammadafzal/working-nomads-scraper,muhammadafzal/greenhouse-jobs-scraper,muhammadafzal/ashby-jobs-api,muhammadafzal/blind-by-guidepoint-scraper,muhammadafzal/edx-course-scraper"

@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-jobs",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: job market research.",
+  "plugins": [
+    {
+      "name": "job-market-research",
+      "source": "./",
+      "description": "Job Market Research: job search on 13 boards, company hiring checks on Greenhouse and Ashby, salary and demand research, job digests and course suggestions inside Claude. Job and company data only. Pay per result on Apify.",
+      "category": "productivity",
+      "tags": [
+        "job search",
+        "remote jobs",
+        "hiring",
+        "salary benchmark",
+        "salary data",
+        "job alerts",
+        "company hiring",
+        "recruiting research",
+        "labor market",
+        "career"
+      ]
+    }
+  ]
+}

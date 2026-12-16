@@ -1,0 +1,15 @@
+{
+  "name": "job-market-research",
+  "version": "1.0.0",
+  "description": "Research jobs and hiring markets from your AI agent: open jobs by role, place and remote on 13 job boards (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads); what a named company is hiring for on its Greenhouse or Ashby careers board, with Glassdoor and Blind employer ratings; published pay ranges and hiring demand (top employers, skills asked for, remote share) for a role and region; saved job digests that show only new postings; and edX courses for the skills a role asks for. Job and company data only, never profiles of individuals. Pay per result on your Apify account.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "job-market-data": {
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/dice-jobs-scraper,muhammadafzal/glassdoor-jobs-scraper,muhammadafzal/stepstone-jobs-scraper,muhammadafzal/infojobs-spain-jobs,muhammadafzal/werk-nl-job-scraper,muhammadafzal/nofluffjobs-scraper,muhammadafzal/justjoin-it-scraper,muhammadafzal/djinni-co-jobs-scraper,muhammadafzal/naukri-jobs-scraper,muhammadafzal/wuzzuf-jobs-scraper,muhammadafzal/we-work-remotely-jobs-scraper,muhammadafzal/jobspresso-remote-jobs-scraper,muhammadafzal/working-nomads-scraper,muhammadafzal/greenhouse-jobs-scraper,muhammadafzal/ashby-jobs-api,muhammadafzal/blind-by-guidepoint-scraper,muhammadafzal/edx-course-scraper",
+      "type": "http",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
