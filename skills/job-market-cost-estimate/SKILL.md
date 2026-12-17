@@ -16,7 +16,7 @@ The plugin is free. Each source is a pay-per-event Actor that this plugin's auth
 1. Route the request with `../job-search/references/source-routing.md` and decide the Actors.
 2. Count rows per Actor: the cap you will send (25 jobs for a search, about 100 for salary research, up to 50 for a company board, 1 Blind record for the company figures, 10 reviews or 20 salary submissions on request, 10 courses per skill). StepStone's cap is per query and per location, so multiply.
 3. Count runs: one per Actor for most searches; several roles or places fit in one run on Dice (10 searches), Naukri (20), StepStone, InfoJobs, We Work Remotely, Greenhouse (20 boards) and Ashby (50 boards), and several roles (not places) on Werk.nl, which saves start fees. On Dice and Naukri the searches in one run share one cap, so a comparison between places needs one run per place; Glassdoor and Wuzzuf take one search per run; edX one topic per run; a digest costs the same each time it runs.
-4. Cost per Actor = runs × start fee + rows × price per row. The start fee for Werk.nl and Naukri is a minimum (their default memory is not published).
+4. Cost per Actor = runs × start fee + rows × price per row.
 5. Present a small table (Actor, rows, runs, per row, subtotal) and the total as "about USD X". Say that the real charge is lower when the board has fewer matching jobs than the cap, and that date-limited digest re-runs usually return fewer rows.
 6. When the user asks for the cheapest option:
    - Wuzzuf at USD 0.001, Ashby at USD 0.0015, Dice and Greenhouse at USD 0.002 a job, and the USD 0.0025 boards (InfoJobs, Werk.nl, No Fluff Jobs, JustJoin.it, Djinni, We Work Remotely, Working Nomads) are the cheapest.

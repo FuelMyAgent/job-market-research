@@ -104,7 +104,7 @@ The skills and the **job-market-data** server are the same in every app; only th
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and job-market-data server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Version 1.0.0 passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3. The install commands below follow each app's published plugin format, with the same manifests FuelMyAgent ships for every plugin; they were not run in each app for this release.
+Version 1.0.1 passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3. The install commands below follow each app's published plugin format, with the same manifests FuelMyAgent ships for every plugin; they were not run in each app for this release.
 
 ### OpenAI Codex
 
@@ -234,12 +234,12 @@ The plugin itself is free. Each result is billed by Apify on your account at the
 | Dice | `dice-jobs-scraper` | USD 0.002 | USD 0.005 | 25 jobs: about USD 0.06 |
 | Glassdoor | `glassdoor-jobs-scraper` | USD 0.005 | USD 0.005 | 20 jobs: about USD 0.11 |
 | StepStone | `stepstone-jobs-scraper` | USD 0.02 | USD 0.006 | 25 jobs: about USD 0.51 |
-| Werk.nl | `werk-nl-job-scraper` | USD 0.0025 | USD 0.006 (at least) | 20 vacancies: about USD 0.06 |
+| Werk.nl | `werk-nl-job-scraper` | USD 0.0025 | USD 0.006 | 20 vacancies: about USD 0.06 |
 | InfoJobs | `infojobs-spain-jobs` | USD 0.0025 | USD 0.006 | 20 jobs: about USD 0.06 |
 | No Fluff Jobs | `nofluffjobs-scraper` | USD 0.0025 | USD 0.006 | 25 jobs: about USD 0.07 |
 | JustJoin.it | `justjoin-it-scraper` | USD 0.0025 | USD 0.006 | 30 jobs: about USD 0.08 |
 | Djinni | `djinni-co-jobs-scraper` | USD 0.0025 | USD 0.006 | 20 jobs: about USD 0.06 |
-| Naukri | `naukri-jobs-scraper` | USD 0.01 | USD 0.006 (at least) | 25 jobs: about USD 0.26 |
+| Naukri | `naukri-jobs-scraper` | USD 0.01 | USD 0.006 | 25 jobs: about USD 0.26 |
 | Wuzzuf | `wuzzuf-jobs-scraper` | USD 0.001 | USD 0.005 | 20 jobs: about USD 0.03 |
 | We Work Remotely | `we-work-remotely-jobs-scraper` | USD 0.0025 | USD 0.006 | 25 jobs: about USD 0.07 |
 | Jobspresso | `jobspresso-remote-jobs-scraper` | USD 0.02 | USD 0.005 | 15 jobs: about USD 0.31 |
@@ -295,4 +295,4 @@ Codex and Hermes Agent load the skills and the job-market-data server only; ther
 
 Source: https://github.com/FuelMyAgent/job-market-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/job-market-research/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
-Last verified: 2026-12-17. Every Actor's input schema, output fields and price were read from its live Apify listing that day. **No Actor was run through the plugin before this release**: all 17 contracts come from the published schemas and READMEs, not from live runs. URL forms were checked on the live sites the same day for JustJoin.it (city, category and remote pages), We Work Remotely (the programming category feed), Greenhouse boards and the public Greenhouse and Ashby board APIs, Blind company pages, edX topic pages and the Working Nomads feed; Ashby's job-board pages and Jobspresso's listings load only with JavaScript, and Djinni and No Fluff Jobs refused automated reading, so their URL and filter forms come from the Actors' documentation only. Known gaps from that reading: the default memory, and so the exact start fee, of the Werk.nl and Naukri Actors is not published; the keys inside Greenhouse's `salaryRanges` objects are not documented; Djinni's pay has no currency or period field; whether Glassdoor bills listings without pay or rating is not documented. The plugin passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3.
+Last verified: 2026-12-17. Every Actor's input schema, output fields and price were read from its live Apify listing that day. Version 1.0.0 was built from the published schemas and READMEs without live runs. On 2026-12-17 every Actor was then run once with the plugin's own inputs at one result each (version 1.0.1 has the corrections): 16 of 17 returned a row with the documented fields. Wuzzuf refused the Actor's job requests on that run (HTTP 403), and JustJoin.it returned its pay-per-contract, skills and work-mode fields empty for the offer it read; the skills now say what to do in both cases. URL forms were checked on the live sites the same day for JustJoin.it (city, category and remote pages), We Work Remotely (the programming category feed), Greenhouse boards and the public Greenhouse and Ashby board APIs, Blind company pages, edX topic pages and the Working Nomads feed; Ashby's job-board pages and Jobspresso's listings load only with JavaScript, and Djinni and No Fluff Jobs refused automated reading, so their URL and filter forms come from the Actors' documentation only. Known gaps: Djinni's pay has no currency or period field; whether Glassdoor bills listings without pay or rating is not documented. The plugin passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3.

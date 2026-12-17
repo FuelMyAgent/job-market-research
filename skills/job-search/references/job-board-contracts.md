@@ -4,7 +4,7 @@ Inputs and outputs of the job board Actors, read from each Actor's live input sc
 
 All Actors belong to Apify user `muhammadafzal`. On the **job-market-data** MCP server the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--dice-jobs-scraper`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix: match on the start of the slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
-Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`. Send only the input fields listed here: several of these Actors reject unknown fields.
+Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`. A `maxTotalChargeUsd` below an Actor's own minimum makes Apify refuse the run before it starts (Working Nomads requires at least USD 1.00); the result cap in the input is what bounds the cost. Send only the input fields listed here: several of these Actors reject unknown fields.
 
 ## Shared rules
 
@@ -75,7 +75,7 @@ Input:
 - `datePosted`: `any` (default), `24h`, `week`, `month`.
 - `maxRequestRetries`: leave at the default.
 
-Dataset row: `jobId`, `title`, `company`, `location`, `description` (the search-result summary, a few sentences), `jobUrl`, `companyUrl`, `salary` (text only), `salaryIsEstimate` (true when the figure is StepStone's estimate), `jobType`, `postedDate` (relative text such as "3 days ago"), `countryCode`, `scrapedAt`, `searchQuery`, `workFromHome` ("on site", "partially remote", "fully remote"), `matchType` (`main` for direct matches; `regional` and `semantic` rows are broader matches, also billed). No apply link. Keep `matchType: "main"` rows unless the user wants broader matches, and say how many others came back.
+Dataset row: `jobId`, `title`, `company`, `location`, `description` (the search-result summary, a few sentences), `jobUrl`, `companyUrl`, `salary` (text only), `salaryIsEstimate` (true when the figure is StepStone's estimate), `jobType`, `postedDate` (an ISO date and time, for example "2026-12-14T09:14:36.527Z", on a live run on 2026-12-17), `countryCode`, `scrapedAt`, `searchQuery`, `workFromHome` ("on site", "partially remote", "fully remote"), `matchType` (`main` for direct matches; `regional` and `semantic` rows are broader matches, also billed). No apply link. Keep `matchType: "main"` rows unless the user wants broader matches, and say how many others came back.
 
 ---
 
@@ -94,7 +94,7 @@ Input:
 - `maxPages`: 1 to 20, default 3, per search.
 - `includeDetails`: has no effect; leave it out.
 
-Dataset row: `jobId`, `title`, `company`, `companyUrl`, `companyLogo`, `location`, `salary` (text, for example "50.000€ - 60.000€ Bruto/año"), `salaryMin`, `salaryMax` (parsed annual amounts when available), `salaryPeriod`, `contractType`, `workday`, `description` (as shown in search results), `publishedAt`, `jobUrl`, `searchQuery`, `scrapedAt`, `status` (`success`, `partial`, `failed`), `error`. Whether `partial` and `failed` rows are billed is not documented: leave `failed` rows out and say how many there were. There is no currency field (read it from `salary`). `remoteWork`, `requirements`, `companyRatingScore` and `companyRatingCount` exist in the schema but stay null, so do not promise them.
+Dataset row: `jobId`, `title`, `company`, `companyUrl`, `companyLogo`, `location`, `salary` (text, for example "45000-50000 EUR gross per year" on a live run on 2026-12-17), `salaryMin`, `salaryMax` (parsed annual amounts when available), `salaryPeriod`, `contractType`, `workday`, `description` (as shown in search results), `publishedAt`, `jobUrl`, `searchQuery`, `scrapedAt`, `status` (`success`, `partial`, `failed`), `error`. Whether `partial` and `failed` rows are billed is not documented: leave `failed` rows out and say how many there were. There is no currency field (read it from `salary`). `remoteWork`, `requirements`, `companyRatingScore` and `companyRatingCount` exist in the schema but stay null, so do not promise them.
 
 ---
 
@@ -114,7 +114,7 @@ Input:
 - `responseFormat`: `concise` (default, description up to 600 characters) or `detailed` (with `maxDescriptionChars`, 500 to 10,000, default 2,500).
 - `maxResults`: 1 to 100, default 10, for the whole run.
 
-Dataset row: `jobId`, `title`, `companyName` (may be a staffing agency), `city`, `postcode`, `locationText`, `workLocationType` (Dutch text; the remote signal), `minHoursPerWeek`, `maxHoursPerWeek`, `workingTime`, `contractType`, `salaryType`, `salaryText` (detected in the description, for example "€3.405 - €5.349 p.m."), `description`, `referenceNumber`, `vacancyReference`, `updatedAt`, `expiresAt`, `applyUrl`, `acquisitionAllowed`, `jobUrl`, `searchQuery`, `source`, `scrapedAt`, and the contact fields `contactName`, `contactPhone`, `contactEmail`, `contactAddress`. **The contact fields cannot be switched off: drop them from every table, CSV and digest** (see `references/data-rules.md`). There is no first-posted date, only `updatedAt`. Default memory is not documented, so the start fee is at least the price table's figure.
+Dataset row: `jobId`, `title`, `companyName` (may be a staffing agency), `city`, `postcode`, `locationText`, `workLocationType` (Dutch text; the remote signal), `minHoursPerWeek`, `maxHoursPerWeek`, `workingTime`, `contractType`, `salaryType`, `salaryText` (detected in the description, for example "€3.405 - €5.349 p.m."), `description`, `referenceNumber`, `vacancyReference`, `updatedAt`, `expiresAt`, `applyUrl`, `acquisitionAllowed`, `jobUrl`, `searchQuery`, `source`, `scrapedAt`, and the contact fields `contactName`, `contactPhone`, `contactEmail`, `contactAddress`. **The contact fields cannot be switched off: drop them from every table, CSV and digest** (see `references/data-rules.md`). There is no first-posted date, only `updatedAt`. `minHoursPerWeek` and `maxHoursPerWeek` are both 0 when the vacancy states no hours: show "not stated", not 0. Default memory is not documented; a live run on 2026-12-17 ran at 1 GB, so a run charges one start event.
 
 ---
 
@@ -155,6 +155,8 @@ Input:
 
 Dataset row: `jobId`, `title`, `company`, `companyUrl`, `companyLogoUrl`, `companySize`, `city`, `street`, `country`, `latitude`, `longitude`, `workplaceType` (`remote`, `hybrid`, `office`), `remoteInterview`, `experienceLevel`, `category`, `employmentTypes[]` (`type`, `currency` in lower case, `from`, `to`, `unit`, `gross`; one object per contract type, empty when pay is not published), `requiredSkills[]`, `niceToHaveSkills[]`, `description` (full), `publishedAt`, `validThrough`, `applyUrl` (null when applying on JustJoin.it), `jobUrl`, `sourceUrl`, `scrapedAt`. Show the `gross` flag as given (the Actor's B2B example has `gross: false`); do not explain it beyond what the row says.
 
+On a live run on 2026-12-17 one Warsaw offer came back with `employmentTypes`, `requiredSkills` and `niceToHaveSkills` empty and `workplaceType`, `experienceLevel` and `category` null, although its description stated a B2B hourly rate and fully remote work. When these fields are empty, say that pay, skills and work mode are not in the structured data. You may quote pay or work mode from `description` as the posting's own text, marked "from the description", but leave such rows out of pay figures and skill counts.
+
 ---
 
 ## Djinni, tech jobs (remote and city-based): `djinni-co-jobs-scraper`
@@ -193,7 +195,7 @@ Input:
 - `sortBy`: `relevance` (default) or `date`.
 - `responseFormat`: `detailed` (default; description up to 1,500 characters) or `concise` (description null). Use `concise` unless the user wants descriptions.
 
-Dataset row: `jobId`, `title`, `companyName`, `companyUrl`, `companyLogoUrl`, `locations[]`, `workMode`, `jobType`, `experienceText`, `experienceMin`, `experienceMax`, `salaryText` ("12-18 Lacs P.A."), `salaryMinInr`, `salaryMaxInr` (yearly INR), `salaryCurrency`, `skills[]`, `description`, `postedAt`, `postedDateRelative`, `vacancyCount`, `companyRating`, `companyReviewsCount`, `ambitionBoxUrl`, `jobUrl`, `searchQuery` and `searchLocation` (the first search that found the job), `sourcePage`, `scrapedAt`. No apply link. Default memory is not documented, so the start fee is at least the price table's figure.
+Dataset row: `jobId`, `title`, `companyName`, `companyUrl`, `companyLogoUrl`, `locations[]`, `workMode`, `jobType`, `experienceText`, `experienceMin`, `experienceMax`, `salaryText` ("12-18 Lacs P.A."), `salaryMinInr`, `salaryMaxInr` (yearly INR), `salaryCurrency`, `skills[]`, `description`, `postedAt`, `postedDateRelative`, `vacancyCount`, `companyRating`, `companyReviewsCount`, `ambitionBoxUrl`, `jobUrl`, `searchQuery` and `searchLocation` (the first search that found the job), `sourcePage`, `scrapedAt`. No apply link. Default memory is not documented; a live run on 2026-12-17 ran at 1 GB, so a run charges one start event.
 
 ---
 
@@ -210,7 +212,7 @@ Input:
 - `maxJobs`: 1 to 100, default 10. `maxPages`: 1 to 10, default 2 (up to 50 jobs a page).
 - `includeDetails` (default false): adds `description` and `requirements` with no extra page visits.
 
-Dataset row: `jobId`, `jobUuid`, `title`, `company` (null when confidential), `location`, `city`, `country`, `workplace` (On-site, Hybrid, Remote), `employmentType`, `careerLevel`, `experienceYearsMin`, `experienceYearsMax`, `vacancies`, `salaryMin`, `salaryMax`, `salaryCurrency` (for example "EGP"), `salaryPeriod` (for example "Per Month"), `categories[]`, `skills[]`, `postedAt`, `expiresAt`, `description`, `requirements`, `jobUrl`, `searchUrl`, `searchRank`, `scrapedAt`. Key-value record `OUTPUT` explains an empty or short run.
+Dataset row: `jobId`, `jobUuid`, `title`, `company` (null when confidential), `location`, `city`, `country`, `workplace` (On-site, Hybrid, Remote), `employmentType`, `careerLevel`, `experienceYearsMin`, `experienceYearsMax`, `vacancies`, `salaryMin`, `salaryMax`, `salaryCurrency` (for example "EGP"), `salaryPeriod` (for example "Per Month"), `categories[]`, `skills[]`, `postedAt`, `expiresAt`, `description`, `requirements`, `jobUrl`, `searchUrl`, `searchRank`, `scrapedAt`. Key-value record `OUTPUT` explains an empty or short run. On a live run on 2026-12-17 Wuzzuf answered the Actor's job requests with a challenge (HTTP 403): the run ended `SUCCEEDED` with a status message starting "Blocked", `OUTPUT` `status: "blocked"`, 0 jobs and only the start fee charged. When that happens, say the site refused the request, that only the start fee was charged, and offer to try again later or another source; do not retry on your own.
 
 ---
 
@@ -268,5 +270,6 @@ Input:
 - `categories`: Working Nomads category names ("Development", "Design", "Marketing", "Customer Success"). `tags`: job tags ("python", "sales", "SEO"). Matching rules are not documented.
 - `maxResults`: 1 to 50, **default 50, which is the whole feed.** Always send it.
 - `startUrls`: leave empty (only the feed URL is accepted). `includeDescriptionHtml` (default false), `maxRequestRetries`: leave at the defaults.
+- The Actor refuses to start when `callOptions.maxTotalChargeUsd` is below USD 1.00 (error "Maximum cost per run is less than the allowed minimum of $1.00"). Leave `maxTotalChargeUsd` out for this Actor or send at least 1.00; `maxResults` bounds the cost, and the whole feed (about 40 jobs) costs about USD 0.11.
 
 Dataset row: `jobId`, `title`, `company`, `category`, `tags[]`, `location` (eligibility text, can be long), `publishedAt`, `description`, `descriptionHtml`, `jobUrl`, `sourceApiUrl`, `scrapedAt`. No pay, employment type or apply link.

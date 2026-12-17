@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 (2026-12-17)
+
+Corrections from a live smoke test of all 17 Actors (one result each, run through the plugin's own inputs):
+
+- StepStone `postedDate` is an ISO date and time, not relative text; the InfoJobs `salary` example now matches the live text.
+- Werk.nl and Naukri run at 1 GB by default, so their start fee is one event (no longer "at least"). Werk.nl hours of 0 and 0 now show as "not stated".
+- Greenhouse `salaryRanges` keys (`title`, `description`, `min`, `max`, `currency_type`) are documented; there is no period field.
+- Blind's company row carries only the overall rating; the category ratings are null there.
+- Working Nomads refuses a run whose `maxTotalChargeUsd` is below USD 1.00; the contract and troubleshooting say so.
+- New guidance for a run the site blocks (seen on Wuzzuf) and for JustJoin.it offers whose structured pay, skills and work mode come back empty.
+
 ## 1.0.0 (2026-12-17)
 
 - First release under FuelMyAgent, wrapping 17 Apify Actors through Apify's hosted MCP server (`job-market-data`).

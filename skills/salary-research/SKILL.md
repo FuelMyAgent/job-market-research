@@ -62,3 +62,4 @@ Rules:
 - Rows from a default sample search ("software engineer" in New York, Bangalore or Spain, the whole Polish market): the search field was not sent. Leave them out, say the run was charged, and rerun only after the user agrees.
 - Periods or currencies cannot be read from a source's pay text: leave those rows out of the figures and say how many.
 - The run reports a charge limit: the user's Apify spending limit stopped it. Report what arrived and suggest raising the limit in Apify Console.
+- A run's status message starts with "Blocked": the site refused the Actor's requests. Say so, base the figures on the other sources, and say which source is missing.

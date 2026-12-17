@@ -2,7 +2,7 @@
 
 This is the only price list for the plugin. Every skill works out costs from this file. Paths in this file are relative to the `job-search` skill folder; the other skills read it as `../job-search/references/price-table.md`. The prices are Apify Store pay-per-event prices on the FREE tier, read from each Actor's live listing on 2026-12-17. Paid Apify plans pay the same or less: about 20 percent less per row on the top tiers for most Actors, about half for Dice, about a third less for Ashby and Blind, and about 15 percent less for Jobspresso. All Actors belong to Apify user `muhammadafzal`.
 
-A row is charged when it is written to the dataset. Every run also charges a start event for each started GB of the Actor's memory (one event at the default memory for every Actor here). The start fee column is the total per run at the default memory. For `werk-nl-job-scraper` and `naukri-jobs-scraper` the default memory is not published, so their start fee is the price of one event and could be higher. Rows are charged only when written, so a search that finds nothing charges only the start fee.
+A row is charged when it is written to the dataset. Every run also charges a start event for each started GB of the Actor's memory (one event at the default memory for every Actor here). The start fee column is the total per run at the default memory. For `werk-nl-job-scraper` and `naukri-jobs-scraper` the default memory is not published; live runs on 2026-12-17 ran at 1 GB, so one start event. Rows are charged only when written, so a search that finds nothing charges only the start fee.
 
 Always estimate as **runs × start fee + rows × price per row**. A run response can include usage or cost fields (for example `usageTotalUsd`). Those are Apify's internal platform usage, not what the run is billed at, so never report them as the cost.
 
@@ -14,11 +14,11 @@ Always estimate as **runs × start fee + rows × price per row**. A run response
 | `glassdoor-jobs-scraper` | Glassdoor job search | job | USD 0.005 | USD 0.005 | `maxResults` (20) | 20 jobs: about USD 0.11 |
 | `stepstone-jobs-scraper` | StepStone Germany, Austria, Belgium | job | **USD 0.020001** | USD 0.006251 | `maxResults` (30 per query and per location) | 25 jobs: about USD 0.51 |
 | `infojobs-spain-jobs` | InfoJobs Spain | job | USD 0.002501 | USD 0.006251 | `maxResults` (20) | 20 jobs: about USD 0.06 |
-| `werk-nl-job-scraper` | Werk.nl Netherlands | vacancy | USD 0.002501 | at least USD 0.006251 | `maxResults` (10) | 20 vacancies: about USD 0.06 |
+| `werk-nl-job-scraper` | Werk.nl Netherlands | vacancy | USD 0.002501 | USD 0.006251 | `maxResults` (10) | 20 vacancies: about USD 0.06 |
 | `nofluffjobs-scraper` | No Fluff Jobs (PL, CZ, SK, HU, UA) | job | USD 0.002501 | USD 0.006251 | `maxResults` (20) | 25 jobs: about USD 0.07 |
 | `justjoin-it-scraper` | JustJoin.it Poland | job | USD 0.002501 | USD 0.006251 | `maxResults` (10) | 30 jobs: about USD 0.08 |
 | `djinni-co-jobs-scraper` | Djinni.co | job | USD 0.002501 | USD 0.006251 | `maxResults` (20) | 20 jobs: about USD 0.06 |
-| `naukri-jobs-scraper` | Naukri.com India | job | **USD 0.010001** | at least USD 0.006251 | `maxResults` (50) | 25 jobs: about USD 0.26 |
+| `naukri-jobs-scraper` | Naukri.com India | job | **USD 0.010001** | USD 0.006251 | `maxResults` (50) | 25 jobs: about USD 0.26 |
 | `wuzzuf-jobs-scraper` | Wuzzuf (Egypt and region) | job | USD 0.001 | USD 0.005 | `maxJobs` (10) | 20 jobs: about USD 0.03 |
 | `we-work-remotely-jobs-scraper` | We Work Remotely feeds | job | USD 0.002501 | USD 0.006251 | `maxResults` (100 when omitted) | 25 jobs: about USD 0.07 |
 | `jobspresso-remote-jobs-scraper` | Jobspresso | job | **USD 0.02** | USD 0.005 | `maxResults` (20) | 15 jobs: about USD 0.31 |
