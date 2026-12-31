@@ -1,7 +1,7 @@
 {
   "name": "job-market-research",
   "displayName": "Job Market Research: Job Search, Hiring & Salary Data",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Research jobs and hiring markets in Claude: open jobs by role, place and remote on 13 job boards (Dice, Glassdoor, StepStone, Werk.nl, InfoJobs, No Fluff Jobs, JustJoin.it, Djinni, Naukri, Wuzzuf, We Work Remotely, Jobspresso, Working Nomads); what a named company is hiring for on its Greenhouse or Ashby careers board, with Glassdoor and Blind employer ratings; published pay ranges and hiring demand (top employers, skills asked for, remote share) for a role and region; saved job digests that show only new postings; and edX courses for the skills a role asks for. Job and company data only, never profiles of individuals. Pay per result on your Apify account.",
   "author": {
     "name": "FuelMyAgent",

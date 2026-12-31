@@ -2,9 +2,9 @@
 
 Inputs and outputs of the job board Actors, read from each Actor's live input schema, dataset schema and listing on 2026-12-17. No run of these Actors went through the plugin before release, so treat the first run of each source in a conversation as a check: read the rows and any warnings, and compare them with what was asked. Prices are in `references/price-table.md` (paths in this file are relative to the `job-search` skill folder). The company-board Actors (Greenhouse, Ashby) and Blind are in `../company-hiring-check/references/company-contracts.md`; edX is in `../skills-to-learn/references/course-contract.md`.
 
-All Actors belong to Apify user `muhammadafzal`. On the **job-market-data** MCP server the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--dice-jobs-scraper`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix: match on the start of the slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
+All Actors belong to Apify user `muhammadafzal`. An Actor's own tool is named after the Actor ID with `/` replaced by `--`, for example `muhammadafzal--dice-jobs-scraper` (some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug). Where no such tool exists, start the Actor with `call-actor`: `actor` is the full name `muhammadafzal/<slug>` and `input` is the input shown below. Either tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
-Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`. A `maxTotalChargeUsd` below an Actor's own minimum makes Apify refuse the run before it starts (Working Nomads requires at least USD 1.00); the result cap in the input is what bounds the cost. Send only the input fields listed here: several of these Actors reject unknown fields.
+Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`. A `maxTotalChargeUsd` below an Actor's own minimum makes Apify refuse the run before it starts; the result cap in the input is what bounds the cost. Send only the input fields listed here: several of these Actors reject unknown fields.
 
 ## Shared rules
 
@@ -270,6 +270,6 @@ Input:
 - `categories`: Working Nomads category names ("Development", "Design", "Marketing", "Customer Success"). `tags`: job tags ("python", "sales", "SEO"). Matching rules are not documented.
 - `maxResults`: 1 to 50, **default 50, which is the whole feed.** Always send it.
 - `startUrls`: leave empty (only the feed URL is accepted). `includeDescriptionHtml` (default false), `maxRequestRetries`: leave at the defaults.
-- The Actor refuses to start when `callOptions.maxTotalChargeUsd` is below USD 1.00 (error "Maximum cost per run is less than the allowed minimum of $1.00"). Leave `maxTotalChargeUsd` out for this Actor or send at least 1.00; `maxResults` bounds the cost, and the whole feed (about 40 jobs) costs about USD 0.11.
+- `maxResults` bounds the cost; the whole feed (about 40 jobs) costs about USD 0.11.
 
 Dataset row: `jobId`, `title`, `company`, `category`, `tags[]`, `location` (eligibility text, can be long), `publishedAt`, `description`, `descriptionHtml`, `jobUrl`, `sourceApiUrl`, `scrapedAt`. No pay, employment type or apply link.

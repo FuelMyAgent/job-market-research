@@ -1,6 +1,6 @@
 # Source routing
 
-Pick the Actor from the country and the need with the first matching row. "Actor" names the tool on the job-market-data MCP server. Prices are in `references/price-table.md`; inputs in `references/job-board-contracts.md`, `../company-hiring-check/references/company-contracts.md` and `../skills-to-learn/references/course-contract.md`. Paths in this file are relative to the `job-search` skill folder.
+Pick the Actor from the country and the need with the first matching row. "Actor" is the Actor slug; its full name is `muhammadafzal/<slug>`, and the skill's section "How to start an Actor" says which tool starts it. Prices are in `references/price-table.md`; inputs in `references/job-board-contracts.md`, `../company-hiring-check/references/company-contracts.md` and `../skills-to-learn/references/course-contract.md`. Paths in this file are relative to the `job-search` skill folder.
 
 ## Jobs by role and place
 
